@@ -21,9 +21,9 @@ Route::get('/tracabilite/{code}', [TracabilitePublicController::class, 'show'])-
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'create'])->name('login');
-    Route::post('/login', [LoginController::class, 'store'])->middleware('throttle:10,1');
+    Route::post('/login', [LoginController::class, 'store'])->middleware('throttle:5,1');  // 5 attempts per 1 minute
     Route::get('/register', [RegisterController::class, 'create'])->name('register');
-    Route::post('/register', [RegisterController::class, 'store'])->middleware('throttle:10,1');
+    Route::post('/register', [RegisterController::class, 'store'])->middleware('throttle:5,1');  // 5 attempts per 1 minute
 });
 
 Route::middleware('auth')->group(function () {
