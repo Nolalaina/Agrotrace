@@ -7,7 +7,7 @@
     </div>
 </div>
 
-<form method="POST" action="{{ $parcelle->exists ? route('parcelles.update', $parcelle) : route('parcelles.store') }}" class="panel">
+<form method="POST" action="{{ $parcelle->exists ? route('parcelles.update', $parcelle) : route('parcelles.store') }}" class="panel" style="border-color: #e2e8e0; background: #f1f8f0">
     @csrf
     @if ($parcelle->exists) @method('PUT') @endif
     <div class="panel-body">
@@ -45,16 +45,16 @@
                 <input id="date_creation" type="date" name="date_creation" max="{{ now()->toDateString() }}" class="input" value="{{ old('date_creation', optional($parcelle->date_creation)->toDateString()) }}">
             </div>
         </div>
+    </div>
 
-        <div class="form-actions">
-            <button type="submit" class="btn btn-primary">Enregistrer</button>
-            <a href="{{ route('parcelles.index') }}" class="btn btn-link">Annuler</a>
-        </div>
+    <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Enregistrer</button>
+        <a href="{{ route('parcelles.index') }}" class="btn btn-link">Annuler</a>
     </div>
 </form>
 
 @if ($parcelle->exists)
-    <section class="panel">
+    <section class="panel" style="background: #f1f8f0; border-color: #e2e8e0">
         <div class="panel-head"><h3>Lots produits par cette parcelle <span class="muted">(traçabilité descendante)</span></h3></div>
         <div class="table-wrap">
             <table class="table">
@@ -74,7 +74,7 @@
     </section>
 
     @can('delete', $parcelle)
-        <section class="panel">
+        <section class="panel" style="background: #f1f8f0; border-color: #e2e8e0">
             <div class="panel-head">
                 <div>
                     <h3>Zone sensible</h3>
@@ -88,5 +88,4 @@
             </div>
         </section>
     @endcan
-@endif
 @endsection

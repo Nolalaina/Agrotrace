@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('titre', 'Campagne')
+@section('titre', $campagne->exists ? 'Modifier la campagne' : 'Nouvelle campagne')
 @section('contenu')
 <div class="page-head">
     <div>
@@ -7,7 +7,7 @@
     </div>
 </div>
 
-<form method="POST" action="{{ $campagne->exists ? route('campagnes.update', $campagne) : route('campagnes.store') }}" class="panel">
+<form method="POST" action="{{ $campagne->exists ? route('campagnes.update', $campagne) : route('campagnes.store') }}" class="panel" style="border-color: #e2e8e0; background: #f1f8f0">
     @csrf
     @if ($campagne->exists) @method('PUT') @endif
     <div class="panel-body">
@@ -41,17 +41,17 @@
                 </select>
             </div>
         </div>
+    </div>
 
-        <div class="form-actions">
-            <button type="submit" class="btn btn-primary">Enregistrer</button>
-            <a href="{{ route('campagnes.index') }}" class="btn btn-link">Annuler</a>
-        </div>
+    <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Enregistrer</button>
+        <a href="{{ route('campagnes.index') }}" class="btn btn-link">Annuler</a>
     </div>
 </form>
 
 @if ($campagne->exists)
     @can('delete', $campagne)
-        <section class="panel">
+        <section class="panel" style="background: #f1f8f0; border-color: #e2e8e0">
             <div class="panel-head">
                 <div>
                     <h3>Zone sensible</h3>

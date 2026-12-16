@@ -9,8 +9,12 @@ use App\Models\Lot;
 use App\Models\Recolte;
 use App\Services\FinanceService;
 use App\Services\LotService;
+use App\Services\PredictionService;
+use App\Services\TokenService;
+use App\Services\NFTService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Auth;
 
 class LotController extends Controller
 {
@@ -94,5 +98,70 @@ class LotController extends Controller
         }
 
         return Storage::disk('local')->download($chemin, $lot->code.'.html');
+    }
+
+    public function predictQuantity(Lot $lot)
+    {
+        $this->authorize('view', $lot);
+        $service = new PredictionService();
+        $prediction = $service->predictHarvestQuantity($lot->id);
+
+        return response()->json([
+            'success' => true,
+            'lot_code' => $lot->code,
+            'prediction' => $prediction,
+        ]);
+    }
+
+    public function predictRevenue(Lot $lot)
+    {
+        $this->authorize('view', $lot);
+        $service = new PredictionService();
+        $prediction = $service->predictPotentialRevenue($lot->id);
+
+        return response()->json([
+            'success' => true,
+            'lot_code' => $lot->code,
+            'prediction' => $prediction,
+        ]);
+    }
+
+    public function predictStockRisk(Lot $lot)
+    {
+        $this->authorize('view', $lot);
+        $service = new PredictionService();
+        $prediction = $service->predictStockRisk($lot->id);
+
+        return response()->json([
+            'success' => true,
+            'lot_code' => $lot->code,
+            'prediction' => $prediction,
+        ]);
+    }
+
+    public function predictQuality(Lot $lot)
+    {
+        $this->authorize('view', $lot);
+        $service = new PredictionService();
+        $prediction = $service->predictLotQuality($lot->id);
+
+        return response()->json([
+            'success' => true,
+            'lot_code' => $lot->code,
+            'prediction' => $prediction,
+        ]);
+    }
+
+    public function predictDecision(Lot $lot)
+    {
+        $this->authorize('view', $lot);
+        $service = new PredictionService();
+        $prediction = $service->predictManagementDecision($lot->id);
+
+        return response()->json([
+            'success' => true,
+            'lot_code' => $lot->code,
+            'prediction' => $prediction,
+        ]);
     }
 }

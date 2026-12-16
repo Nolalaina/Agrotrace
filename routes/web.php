@@ -45,7 +45,31 @@ Route::middleware('auth')->group(function () {
     Route::post('/lots/{lot}/fiche', [LotController::class, 'genererFiche'])->name('lots.fiche.generer');
     Route::get('/lots/{lot}/fiche', [LotController::class, 'telechargerFiche'])->name('lots.fiche.telecharger');
 
+    // Token economy routes
+    Route::get('/tokens/resume', [TokenController::class, 'resume'])->name('tokens.resume');
+    Route::post('/lots/{lot}/earn-organic', [TokenController::class, 'earnOrganic'])->name('lots.earn.organic');
+    Route::post('/lots/{lot}/earn-water', [TokenController::class, 'earnWater'])->name('lots.earn.water');
+    Route::post('/lots/{lot}/earn-labor', [TokenController::class, 'earnLabor'])->name('lots.earn.labor');
+    Route::post('/lots/{lot}/redeem', [TokenController::class, 'redeem'])->name('lots.redeem');
+    Route::get('/lots/{lot}/can-redeem', [TokenController::class, 'canRedeem'])->name('lots.can.redeem');
+
+    // Prédictions ML AgroTrace
+    Route::get('/lots/{lot}/prediction/quantity', [LotController::class, 'predictQuantity'])->name('lots.predict.quantity');
+    Route::get('/lots/{lot}/prediction/revenue', [LotController::class, 'predictRevenue'])->name('lots.predict.revenue');
+    Route::get('/lots/{lot}/prediction/stock-risk', [LotController::class, 'predictStockRisk'])->name('lots.predict.stock_risk');
+    Route::get('/lots/{lot}/prediction/quality', [LotController::class, 'predictQuality'])->name('lots.predict.quality');
+    Route::get('/lots/{lot}/prediction/decision', [LotController::class, 'predictDecision'])->name('lots.predict.decision');
+
+    // NFT certificate routes
+    Route::post('/lots/{lot}/generate-nft', [NFTController::class, 'generate'])->name('lots.generate.nft');
+    Route::get('/certificates/verify/{tokenId}', [NFTController::class, 'verify'])->name('certificates.verify');
+    Route::get('/certificates/stats', [NFTController::class, 'stats'])->name('certificates.stats');
+
     Route::get('/finances', [FinanceController::class, 'index'])->middleware('role:admin,responsable')->name('finances.index');
+
+    Route::get('/billing', function () {
+        return view('billing.index');
+    })->name('billing.index');
 
     Route::middleware('role:admin')->group(function () {
         Route::get('/utilisateurs', [UserController::class, 'index'])->name('users.index');

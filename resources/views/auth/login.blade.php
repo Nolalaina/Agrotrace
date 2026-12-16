@@ -21,8 +21,8 @@
         </ul>
     </div>
 
-    <div class="auth-card">
-        <div class="auth-header">
+    <div class="auth-card" style="background: #0f172a; border: 1px solid #334155">
+        <div class="auth-header" style="background: #1e293b; color: #f1f5f9">
             <h2>Connexion</h2>
             <p class="hint">Accédez à l'espace de votre exploitation.</p>
         </div>

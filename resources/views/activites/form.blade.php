@@ -1,4 +1,4 @@
-@extends('layouts.app')
+extends('layouts.app')
 @section('titre', 'Nouvelle activité')
 @section('contenu')
 <div class="page-head">
@@ -7,11 +7,11 @@
     </div>
 </div>
 
-<form method="POST" action="{{ route('activites.store') }}" class="panel">
+<form method="POST" action="{{ route('activites.store') }}" class="panel" style="border-color: #e2e8e0; background: #f1f8f0">
     @csrf
     <div class="panel-body">
         @if ($campagnes->isEmpty())
-            <div class="alert alert-warning">
+            <div class="alert alert-warning" style="border-color: #e2e8e0; background: #fff;">
                 <x-icon name="info" />
                 <div class="alert-body">
                     Aucune campagne en cours : une activité doit être rattachée à une campagne active.

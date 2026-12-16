@@ -8,71 +8,75 @@
     </div>
 </div>
 
-<section class="panel">
-    <div class="table-wrap">
-        <table class="table">
-            <thead>
-                <tr>
-                    <th>Intrant</th>
-                    <th>Catégorie</th>
-                    <th class="text-end">Disponible</th>
-                    <th class="text-end">Seuil</th>
-                    <th>Nouveau mouvement</th>
-                </tr>
-            </thead>
-            <tbody>
-            @forelse ($intrants as $i)
-                <tr class="{{ $i->estCritique() ? 'is-danger' : '' }}">
-                    <td>
-                        <strong>{{ $i->nom }}</strong>
-                        @if ($i->estCritique()) <span class="badge danger">Stock critique</span> @endif
-                    </td>
-                    <td>{{ $i->categorie }}</td>
-                    <td class="text-end nowrap">{{ $i->quantite_disponible }} {{ $i->unite }}</td>
-                    <td class="text-end">{{ $i->seuil_minimum }}</td>
-                    <td>
-                        <form method="POST" action="{{ route('intrants.mouvement', $i) }}" class="inline-form" data-movement-form>
-                            @csrf
-                            <select name="type" class="select select-sm" style="width:150px" aria-label="Type de mouvement">
-                                @foreach ($types as $t)
-                                    @php
-                                        $typeLabels = [
-                                            'entree' => 'Entrée (+)',
-                                            'consommation' => 'Consommation (-)',
-                                            'sortie' => 'Sortie (-)',
-                                            'ajustement' => 'Ajustement (+/-)',
-                                            'stock_initial' => 'Stock initial (+)',
-                                        ];
-                                        $isDisabled = ($t === 'consommation' && $campagnes->isEmpty());
-                                    @endphp
-                                    <option value="{{ $t }}" @selected($t === 'entree') @disabled($isDisabled)>
-                                        {{ $typeLabels[$t] ?? ucfirst(str_replace('_', ' ', $t)) }}
-                                        @if ($isDisabled) (campagne requise) @endif
-                                    </option>
-                                @endforeach
-                            </select>
-                            <input type="number" step="0.01" name="quantite" class="input input-sm" style="width:105px" placeholder="Qté ({{ $i->unite }})" aria-label="Quantité" required>
-                            <input type="number" step="0.01" min="0" name="cout_total" class="input input-sm" style="width:115px" placeholder="Coût total" aria-label="Coût total">
-                            <select name="campagne_id" class="select select-sm" style="width:160px" aria-label="Campagne">
-                                <option value="">Campagne…</option>
-                                @foreach ($campagnes as $c)
-                                    <option value="{{ $c->id }}">{{ $c->libelle }}</option>
-                                @endforeach
-                            </select>
-                            <button type="submit" class="btn btn-sm btn-primary">Valider</button>
-                        </form>
-                    </td>
-                </tr>
-            @empty
-                <tr class="empty-row"><td colspan="5">Aucun intrant.</td></tr>
-            @endforelse
-            </tbody>
-        </table>
+<div class="wrapper">
+    <div class="card" style="background: #0f172a; border: 1px solid #334155">
+        <div class="card-head" style="background: #1e293b; color: #f1f5f9; padding: 16px">
+            <div class="card-body">
+                <table class="table">
+                    <thead>
+                        <tr style="border-color: #334155">
+                            <th>Intrant</th>
+                            <th>Catégorie</th>
+                            <th class="text-end">Disponible</th>
+                            <th class="text-end">Seuil</th>
+                            <th>Nouveau mouvement</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    @forelse ($intrants as $i)
+                        <tr style="border-color: #334155">
+                            <td>
+                                <strong>{{ $i->nom }}</strong>
+                                @if ($i->estCritique()) <span class="badge danger">Stock critique</span> @endif
+                            </td>
+                            <td>{{ $i->categorie }}</td>
+                            <td class="text-end nowrap">{{ $i->quantite_disponible }} {{ $i->unite }}</td>
+                            <td class="text-end">{{ $i->seuil_minimum }}</td>
+                            <td>
+                                <form method="POST" action="{{ route('intrants.mouvement', $i) }}" class="inline-form" data-movement-form>
+                                    @csrf
+                                    <select name="type" class="select select-sm" style="width:150px" aria-label="Type de mouvement">
+                                        @foreach ($types as $t)
+                                            @php
+                                                $typeLabels = [
+                                                    'entree' => 'Entrée (+)',
+                                                    'consommation' => 'Consommation (-)',
+                                                    'sortie' => 'Sortie (-)',
+                                                    'ajustement' => 'Ajustement (+/-)',
+                                                    'stock_initial' => 'Stock initial (+)',
+                                                ];
+                                                $isDisabled = ($t === 'consommation' && $campagnes->isEmpty());
+                                            @endphp
+                                            <option value="{{ $t }}" @selected($t === 'entree') @disabled($isDisabled)">
+                                                {{ $typeLabels[$t] ?? ucfirst(str_replace('_', ' ', $t)) }}
+                                                @if ($isDisabled) (campagne requise) @endif
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                    <input type="number" step="0.01" name="quantite" class="input input-sm" style="width:105px" placeholder="Qté ({{ $i->unite }})" aria-label="Quantité" required>
+                                    <input type="number" step="0.01" min="0" name="cout_total" class="input input-sm" style="width:115px" placeholder="Coût total" aria-label="Coût total">
+                                    <select name="campagne_id" class="select select-sm" style="width:160px" aria-label="Campagne">
+                                        <option value="">Campagne…</option>
+                                        @foreach ($campagnes as $c)
+                                            <option value="{{ $c->id }}">{{ $c->libelle }}</option>
+                                        @endforeach
+                                    </select>
+                                    <button type="submit" class="btn btn-sm btn-primary">Valider</button>
+                                </form>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr class="empty-row"><td colspan="5">Aucun intrant.</td></tr>
+                    @endforelse
+                    </tbody>
+                </table>
+            </div>
+        </div>
     </div>
-</section>
+</div>
 
 @can('create', App\Models\Intrant::class)
-<section class="panel">
+<section class="panel" style="background: #0f172a; border: 1px solid #334155">
     <div class="panel-head"><h3>Nouvel intrant</h3></div>
     <div class="panel-body">
         <form method="POST" action="{{ route('intrants.store') }}">
@@ -111,12 +115,12 @@
 </section>
 @endcan
 
-<section class="panel">
+<section class="panel" style="background: #0f172a; border: 1px solid #334155">
     <div class="panel-head"><h3>Derniers mouvements</h3></div>
     <div class="table-wrap">
         <table class="table table-compact">
             <thead>
-                <tr>
+                <tr style="border-color: #334155">
                     <th>Date</th>
                     <th>Intrant</th>
                     <th>Type</th>
@@ -127,7 +131,7 @@
             </thead>
             <tbody>
             @forelse ($mouvements as $m)
-                <tr>
+                <tr style="border-color: #334155">
                     <td class="nowrap">{{ $m->created_at->format('d/m/Y H:i') }}</td>
                     <td>{{ $m->intrant?->nom }}</td>
                     <td><span class="badge">{{ str_replace('_', ' ', $m->type) }}</span></td>

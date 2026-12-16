@@ -1,0 +1,1 @@
+Fatal error: Premature end of PHP process when running Tests\Feature\AutorisationTest::test_un_responsable_acces_aux_finances.

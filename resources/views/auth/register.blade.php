@@ -22,7 +22,7 @@
     </div>
 
     <div class="auth-card">
-        <div class="auth-header">
+        <div class="auth-header" style="background: linear-gradient(135deg, #2d5a27 0%, #38a169 100%); color: white">
             <h2>Créer mon compte</h2>
             <p class="hint">Votre exploitation sera prête immédiatement.</p>
         </div>

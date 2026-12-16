@@ -7,11 +7,11 @@
     </div>
 </div>
 
-<form method="POST" action="{{ route('recoltes.store') }}" class="panel">
+<form method="POST" action="{{ route('recoltes.store') }}" class="panel" style="border-color: #e2e8e0; background: #f1f8f0">
     @csrf
     <div class="panel-body">
         @if ($campagnes->isEmpty())
-            <div class="alert alert-warning">
+            <div class="alert alert-warning" style="border-color: #e2e8e0; background: #fff;">
                 <x-icon name="info" />
                 <div class="alert-body">
                     Aucune campagne en cours : une récolte doit être rattachée à une campagne active.
