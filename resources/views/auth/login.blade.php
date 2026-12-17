@@ -50,6 +50,32 @@
 
             <button type="submit" class="btn btn-primary btn-block">Se connecter</button>
         </form>
+
+        @if (app()->environment(['local', 'testing']))
+            <div class="demo-accounts" aria-label="Comptes de démonstration">
+                <p class="hint">Comptes de démonstration — mot de passe : <strong>password</strong></p>
+                <div class="grid gap-2">
+                    <button type="button" class="btn btn-secondary btn-block demo-account" data-email="admin@ambodisaina.test">
+                        Admin — Ambodisaina
+                    </button>
+                    <button type="button" class="btn btn-secondary btn-block demo-account" data-email="responsable@ambodisaina.test">
+                        Responsable — Ambodisaina
+                    </button>
+                    <button type="button" class="btn btn-secondary btn-block demo-account" data-email="technicien@ambodisaina.test">
+                        Technicien — Ambodisaina
+                    </button>
+                    <button type="button" class="btn btn-secondary btn-block demo-account" data-email="admin@foulpointe.test">
+                        Admin — Foulpointe
+                    </button>
+                    <button type="button" class="btn btn-secondary btn-block demo-account" data-email="responsable@foulpointe.test">
+                        Responsable — Foulpointe
+                    </button>
+                    <button type="button" class="btn btn-secondary btn-block demo-account" data-email="technicien@foulpointe.test">
+                        Technicien — Foulpointe
+                    </button>
+                </div>
+            </div>
+        @endif
     </div>
 </div>
 @endsection

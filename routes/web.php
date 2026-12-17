@@ -8,8 +8,10 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FinanceController;
 use App\Http\Controllers\IntrantController;
 use App\Http\Controllers\LotController;
+use App\Http\Controllers\NFTController;
 use App\Http\Controllers\ParcelleController;
 use App\Http\Controllers\RecolteController;
+use App\Http\Controllers\TokenController;
 use App\Http\Controllers\TracabilitePublicController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
@@ -66,10 +68,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/certificates/stats', [NFTController::class, 'stats'])->name('certificates.stats');
 
     Route::get('/finances', [FinanceController::class, 'index'])->middleware('role:admin,responsable')->name('finances.index');
-
-    Route::get('/billing', function () {
-        return view('billing.index');
-    })->name('billing.index');
 
     Route::middleware('role:admin')->group(function () {
         Route::get('/utilisateurs', [UserController::class, 'index'])->name('users.index');

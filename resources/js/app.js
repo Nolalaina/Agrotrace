@@ -33,6 +33,17 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelector('.scrim')?.addEventListener('click', closeMenu);
     document.addEventListener('keydown', (e) => e.key === 'Escape' && closeMenu());
 
+    /* ---------- Comptes de démonstration : remplissage automatique ---------- */
+    document.querySelectorAll('[data-email].demo-account').forEach((button) => {
+        button.addEventListener('click', () => {
+            const email = document.getElementById('email');
+            const password = document.getElementById('password');
+            if (email) email.value = button.dataset.email;
+            if (password) password.value = 'password';
+            password?.focus();
+        });
+    });
+
     /* ---------- Messages : fermeture + disparition auto des succès ---------- */
     const dismiss = (alert) => {
         alert.classList.add('is-leaving');

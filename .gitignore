@@ -25,3 +25,8 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+# Django service
+/django_api/db.sqlite3
+/django_api/**/__pycache__/
+/django_api/.venv/
+/django_api/.pytest_cache/
