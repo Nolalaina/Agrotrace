@@ -24,11 +24,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const toggle = document.querySelector('[data-menu-toggle]');
     const closeMenu = () => {
         body.classList.remove('nav-open');
+        body.classList.remove('menu-open');
         toggle?.setAttribute('aria-expanded', 'false');
+        toggle?.setAttribute('aria-label', 'Ouvrir le menu');
     };
     toggle?.addEventListener('click', () => {
         const open = body.classList.toggle('nav-open');
+        body.classList.toggle('menu-open', open);
         toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
     });
     document.querySelector('.scrim')?.addEventListener('click', closeMenu);
     document.addEventListener('keydown', (e) => e.key === 'Escape' && closeMenu());

@@ -41,7 +41,7 @@
                 </tr>
             </thead>
             <tbody>
-            @foreach ($lot->recoltes as $r)
+            @forelse ($lot->recoltes as $r)
                 <tr>
                     <td>{{ $r->campagne?->parcelle?->code }} — {{ $r->campagne?->parcelle?->nom }}</td>
                     <td>{{ $r->campagne?->parcelle?->variete }}</td>
@@ -49,7 +49,11 @@
                     <td class="nowrap">{{ $r->date_recolte->format('d/m/Y') }}</td>
                     <td class="text-end">{{ $r->pivot->quantite_kg }}</td>
                 </tr>
-            @endforeach
+            @empty
+                <tr>
+                    <td colspan="5" class="text-center text-muted">Aucune donnée disponible</td>
+                </tr>
+            @endforelse
             </tbody>
         </table>
     </div>

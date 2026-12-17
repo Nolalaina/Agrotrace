@@ -1,0 +1,170 @@
+- generic [ref=f1e2]:
+  - complementary [ref=f1e3]:
+    - generic [ref=f1e4]:
+      - link "AgroTrace — Tableau de bord" [ref=f1e5] [cursor=pointer]:
+        - /url: http://127.0.0.1:8000/dashboard
+        - generic [ref=f1e10]:
+          - strong [ref=f1e11]: AgroTrace
+          - generic [ref=f1e12]: Vergers Ambodisaina
+      - navigation "Navigation principale" [ref=f1e13]:
+        - paragraph [ref=f1e14]: Exploitation
+        - link "Tableau de bord 01" [ref=f1e15] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/dashboard
+        - link "Parcelles 02" [ref=f1e20] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/parcelles
+        - link "Campagnes 03" [ref=f1e24] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/campagnes
+        - link "Activités 04" [ref=f1e28] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/activites
+        - link "Récoltes 05" [ref=f1e31] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/recoltes
+        - link "Stocks 06" [ref=f1e35] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/intrants
+        - link "Lots 07" [ref=f1e39] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/lots
+        - paragraph [ref=f1e43]: Pilotage
+        - link "Finances 08" [ref=f1e44] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/finances
+        - link "Utilisateurs 09" [ref=f1e48] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/utilisateurs
+    - generic [ref=f1e53]:
+      - generic [ref=f1e54]:
+        - generic [ref=f1e55]: A
+        - generic [ref=f1e56]:
+          - strong [ref=f1e57]: Admin Vergers Ambodisaina
+          - generic [ref=f1e58]: admin
+      - button "Déconnexion" [ref=f1e60] [cursor=pointer]
+  - generic [ref=f1e64]:
+    - banner [ref=f1e65]:
+      - generic [ref=f1e66]: AgroTrace · Tableau de bord jeudi 17 décembre 2026
+      - generic [ref=f1e68]:
+        - generic [ref=f1e69]: Litchi AMB-P01 2026-2027
+        - button "Activer le thème sombre" [ref=f1e73] [cursor=pointer]
+    - main [ref=f1e76]:
+      - generic [ref=f1e77]:
+        - generic [ref=f1e78]:
+          - heading "Tableau de bord" [level=1] [ref=f1e79]
+          - paragraph [ref=f1e80]: "Suivi de l'exploitation : parcelles, récoltes, lots et santé des stocks."
+        - generic [ref=f1e81]:
+          - link "Enregistrer une récolte" [ref=f1e82] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/recoltes/create
+          - link "Composer un lot" [ref=f1e85] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/lots/create
+          - link "Nouvelle activité" [ref=f1e89] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/activites/create
+      - generic [ref=f1e92]:
+        - link "Rubrique I · Campagnes 3 en cours" [ref=f1e93] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/campagnes
+          - generic [ref=f1e98]:
+            - generic [ref=f1e99]: Rubrique I · Campagnes
+            - generic [ref=f1e100]: "3"
+            - generic [ref=f1e101]: en cours
+        - link "Rubrique II · Parcelles 3 9,7 ha au total" [ref=f1e102] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/parcelles
+          - generic [ref=f1e107]:
+            - generic [ref=f1e108]: Rubrique II · Parcelles
+            - generic [ref=f1e109]: "3"
+            - generic [ref=f1e110]: 9,7 ha au total
+        - link "Rubrique III · Récolte 4 050 kg cumulés" [ref=f1e111] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/recoltes
+          - generic [ref=f1e116]:
+            - generic [ref=f1e117]: Rubrique III · Récolte
+            - generic [ref=f1e118]: 4 050
+            - generic [ref=f1e119]: kg cumulés
+        - link "Rubrique IV · Lots 1 450 kg tracés" [ref=f1e120] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/lots
+          - generic [ref=f1e125]:
+            - generic [ref=f1e126]: Rubrique IV · Lots
+            - generic [ref=f1e127]: 1 450
+            - generic [ref=f1e128]: kg tracés
+      - generic [ref=f1e129]:
+        - generic [ref=f1e130]:
+          - generic [ref=f1e132]:
+            - heading "Indicateurs calculés" [level=3] [ref=f1e133]
+            - paragraph [ref=f1e134]: Performance de la campagne en cours.
+          - list [ref=f1e135]:
+            - listitem [ref=f1e136]:
+              - text: Rendement
+              - generic [ref=f1e138]: 417,5 kg/ha
+            - listitem [ref=f1e139]:
+              - text: Récolte non affectée
+              - generic [ref=f1e141]: 64,2 %
+            - listitem [ref=f1e142]:
+              - text: Coût de production
+              - generic [ref=f1e144]: 372,41 /kg
+        - generic [ref=f1e145]:
+          - generic [ref=f1e146]:
+            - generic [ref=f1e147]:
+              - heading "Finances" [level=3] [ref=f1e148]
+              - paragraph [ref=f1e149]: Marge simplifiée sur l'exploitation.
+            - link "Détail" [ref=f1e150] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/finances
+          - list [ref=f1e151]:
+            - listitem [ref=f1e152]:
+              - generic [ref=f1e153]: Dépenses
+              - strong [ref=f1e154]: 540 000,00
+            - listitem [ref=f1e155]:
+              - generic [ref=f1e156]: Recettes
+              - strong [ref=f1e157]: 4 500 000,00
+            - listitem [ref=f1e158]:
+              - generic [ref=f1e159]: Marge
+              - strong [ref=f1e160]: 3 960 000,00
+        - generic [ref=f1e161]:
+          - generic [ref=f1e163]:
+            - heading "Alertes" [level=3] [ref=f1e164]
+            - paragraph [ref=f1e165]: Points à traiter en priorité.
+          - list [ref=f1e166]:
+            - listitem [ref=f1e167]:
+              - generic [ref=f1e168]: Stocks
+              - strong [ref=f1e169]: Aucune alerte
+            - listitem [ref=f1e170]:
+              - generic [ref=f1e171]: Récoltes non affectées
+              - link "9 depuis plus de 3 jours" [ref=f1e172] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/recoltes?non_affectees=1
+      - generic [ref=f1e173]:
+        - generic [ref=f1e174]:
+          - generic [ref=f1e175]:
+            - heading "État des stocks" [level=3] [ref=f1e176]
+            - link "Voir tout" [ref=f1e177] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/intrants
+          - table [ref=f1e179]:
+            - rowgroup [ref=f1e180]:
+              - row [ref=f1e181]:
+                - cell "Bouillie bordelaise" [ref=f1e182]
+                - cell "28.00 kg" [ref=f1e183]
+                - cell "seuil 10.00" [ref=f1e184]
+              - row [ref=f1e185]:
+                - cell "Caisses de 10 kg" [ref=f1e186]
+                - cell "600.00 pièce" [ref=f1e187]
+                - cell "seuil 100.00" [ref=f1e188]
+              - row [ref=f1e189]:
+                - cell "NPK 15-15-15" [ref=f1e190]
+                - cell "55.00 kg" [ref=f1e191]
+                - cell "seuil 50.00" [ref=f1e192]
+        - generic [ref=f1e193]:
+          - generic [ref=f1e194]:
+            - heading "Activités récentes" [level=3] [ref=f1e195]
+            - link "Voir tout" [ref=f1e196] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/activites
+          - table [ref=f1e198]:
+            - rowgroup [ref=f1e199]:
+              - row [ref=f1e200]:
+                - cell "15/09/2026" [ref=f1e201]
+                - cell "Traitement" [ref=f1e202]
+                - cell "Litchi AMB-P03 2026-2027" [ref=f1e203]
+              - row [ref=f1e204]:
+                - cell "14/09/2026" [ref=f1e205]
+                - cell "Traitement" [ref=f1e206]
+                - cell "Litchi AMB-P02 2026-2027" [ref=f1e207]
+              - row [ref=f1e208]:
+                - cell "13/09/2026" [ref=f1e209]
+                - cell "Traitement" [ref=f1e210]
+                - cell "Litchi AMB-P01 2026-2027" [ref=f1e211]
+              - row [ref=f1e212]:
+                - cell "21/08/2026" [ref=f1e213]
+                - cell "Taille" [ref=f1e214]
+                - cell "Litchi AMB-P03 2026-2027" [ref=f1e215]
+              - row [ref=f1e216]:
+                - cell "20/08/2026" [ref=f1e217]
+                - cell "Taille" [ref=f1e218]
+                - cell "Litchi AMB-P02 2026-2027" [ref=f1e219]

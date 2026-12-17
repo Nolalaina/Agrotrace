@@ -1,0 +1,215 @@
+- generic [ref=f3e2]:
+  - complementary [ref=f3e3]:
+    - generic [ref=f3e4]:
+      - link "AgroTrace — Tableau de bord" [ref=f3e5] [cursor=pointer]:
+        - /url: http://127.0.0.1:8000/dashboard
+        - generic [ref=f3e10]:
+          - strong [ref=f3e11]: AgroTrace
+          - generic [ref=f3e12]: Vergers Ambodisaina
+      - navigation "Navigation principale" [ref=f3e13]:
+        - paragraph [ref=f3e14]: Exploitation
+        - link "Tableau de bord 01" [ref=f3e15] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/dashboard
+          - generic [ref=f3e20]: Tableau de bord
+          - generic [ref=f3e21]: "01"
+        - link "Parcelles 02" [ref=f3e22] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/parcelles
+          - generic [ref=f3e26]: Parcelles
+          - generic [ref=f3e27]: "02"
+        - link "Campagnes 03" [ref=f3e28] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/campagnes
+          - generic [ref=f3e32]: Campagnes
+          - generic [ref=f3e33]: "03"
+        - link "Activités 04" [ref=f3e34] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/activites
+          - generic [ref=f3e37]: Activités
+          - generic [ref=f3e38]: "04"
+        - link "Récoltes 05" [ref=f3e39] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/recoltes
+          - generic [ref=f3e43]: Récoltes
+          - generic [ref=f3e44]: "05"
+        - link "Stocks 06" [ref=f3e45] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/intrants
+          - generic [ref=f3e49]: Stocks
+          - generic [ref=f3e50]: "06"
+        - link "Lots 07" [ref=f3e51] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/lots
+          - generic [ref=f3e55]: Lots
+          - generic [ref=f3e56]: "07"
+        - paragraph [ref=f3e57]: Pilotage
+        - link "Finances 08" [ref=f3e58] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/finances
+          - generic [ref=f3e62]: Finances
+          - generic [ref=f3e63]: "08"
+        - link "Utilisateurs 09" [ref=f3e64] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/utilisateurs
+          - generic [ref=f3e69]: Utilisateurs
+          - generic [ref=f3e70]: "09"
+    - generic [ref=f3e71]:
+      - generic [ref=f3e72]:
+        - generic [ref=f3e73]: A
+        - generic [ref=f3e74]:
+          - strong [ref=f3e75]: Admin Vergers Ambodisaina
+          - text: admin
+      - button "Déconnexion" [ref=f3e77] [cursor=pointer]
+  - generic [ref=f3e81]:
+    - banner [ref=f3e82]:
+      - generic [ref=f3e83]: AgroTrace · Composer un lot jeudi 17 décembre 2026
+      - generic [ref=f3e85]:
+        - generic [ref=f3e86]: Vergers Ambodisaina
+        - button "Activer le thème sombre" [ref=f3e90] [cursor=pointer]
+    - main [ref=f3e93]:
+      - generic [ref=f3e94]:
+        - generic [ref=f3e95]:
+          - heading "Composer un lot" [level=1] [ref=f3e96]
+          - paragraph [ref=f3e97]: Sélectionnez les quantités à prélever dans les récoltes disponibles.
+        - link "Retour aux lots" [ref=f3e99] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/lots
+      - generic [ref=f3e103]:
+        - generic [ref=f3e104]:
+          - heading "Composition du lot" [level=3] [ref=f3e105]
+          - generic [ref=f3e106]:
+            - generic [ref=f3e107]:
+              - strong [ref=f3e108]: "0"
+              - text: récolte(s)
+            - generic [ref=f3e109]:
+              - strong [ref=f3e110]: 0,00
+              - text: kg
+        - generic [ref=f3e111]:
+          - generic [ref=f3e112]:
+            - generic [ref=f3e113]:
+              - generic [ref=f3e114]: Qualité finale
+              - combobox "Qualité finale" [ref=f3e115]:
+                - option "Non spécifiée" [selected]
+                - option "Extra"
+                - option "Première"
+                - option "Standard"
+            - generic "Actions sur les quantités" [ref=f3e116]:
+              - button "Tout affecter" [ref=f3e117] [cursor=pointer]
+              - button "Tout effacer" [ref=f3e118] [cursor=pointer]
+          - table [ref=f3e120]:
+            - rowgroup [ref=f3e121]:
+              - row [ref=f3e122]:
+                - columnheader "Date" [ref=f3e123]
+                - columnheader "Parcelle" [ref=f3e124]
+                - columnheader "Campagne" [ref=f3e125]
+                - columnheader "Calibre" [ref=f3e126]
+                - columnheader "Disponible" [ref=f3e127]
+                - columnheader "À affecter" [ref=f3e128]
+            - rowgroup [ref=f3e129]:
+              - row [ref=f3e130]:
+                - cell "02/10/2026" [ref=f3e131]
+                - cell [ref=f3e132]:
+                  - strong [ref=f3e133]: AMB-P03
+                  - text: Colline Est
+                - cell "Litchi AMB-P03 2026-2027" [ref=f3e134]
+                - cell "Gros" [ref=f3e135]
+                - cell "600,00 kg" [ref=f3e136]
+                - cell [ref=f3e137]:
+                  - generic [ref=f3e138]:
+                    - spinbutton "Quantité à affecter pour la récolte du 02/10/2026" [ref=f3e139]
+                    - button "Max" [ref=f3e140] [cursor=pointer]
+              - row [ref=f3e141]:
+                - cell "03/10/2026" [ref=f3e142]
+                - cell [ref=f3e143]:
+                  - strong [ref=f3e144]: AMB-P02
+                  - text: Bas-fond Rano
+                - cell "Litchi AMB-P02 2026-2027" [ref=f3e145]
+                - cell "Gros" [ref=f3e146]
+                - cell "260,00 kg" [ref=f3e147]
+                - cell [ref=f3e148]:
+                  - generic [ref=f3e149]:
+                    - spinbutton "Quantité à affecter pour la récolte du 03/10/2026" [ref=f3e150]
+                    - button "Max" [ref=f3e151] [cursor=pointer]
+              - row [ref=f3e152]:
+                - cell "04/10/2026" [ref=f3e153]
+                - cell [ref=f3e154]:
+                  - strong [ref=f3e155]: AMB-P01
+                  - text: Tanambao Haut
+                - cell "Litchi AMB-P01 2026-2027" [ref=f3e156]
+                - cell "Gros" [ref=f3e157]
+                - cell "20,00 kg" [ref=f3e158]
+                - cell [ref=f3e159]:
+                  - generic [ref=f3e160]:
+                    - spinbutton "Quantité à affecter pour la récolte du 04/10/2026" [ref=f3e161]
+                    - button "Max" [ref=f3e162] [cursor=pointer]
+              - row [ref=f3e163]:
+                - cell "07/10/2026" [ref=f3e164]
+                - cell [ref=f3e165]:
+                  - strong [ref=f3e166]: AMB-P03
+                  - text: Colline Est
+                - cell "Litchi AMB-P03 2026-2027" [ref=f3e167]
+                - cell "Moyen" [ref=f3e168]
+                - cell "490,00 kg" [ref=f3e169]
+                - cell [ref=f3e170]:
+                  - generic [ref=f3e171]:
+                    - spinbutton "Quantité à affecter pour la récolte du 07/10/2026" [ref=f3e172]
+                    - button "Max" [ref=f3e173] [cursor=pointer]
+              - row [ref=f3e174]:
+                - cell "08/10/2026" [ref=f3e175]
+                - cell [ref=f3e176]:
+                  - strong [ref=f3e177]: AMB-P02
+                  - text: Bas-fond Rano
+                - cell "Litchi AMB-P02 2026-2027" [ref=f3e178]
+                - cell "Moyen" [ref=f3e179]
+                - cell "450,00 kg" [ref=f3e180]
+                - cell [ref=f3e181]:
+                  - generic [ref=f3e182]:
+                    - spinbutton "Quantité à affecter pour la récolte du 08/10/2026" [ref=f3e183]
+                    - button "Max" [ref=f3e184] [cursor=pointer]
+              - row [ref=f3e185]:
+                - cell "09/10/2026" [ref=f3e186]
+                - cell [ref=f3e187]:
+                  - strong [ref=f3e188]: AMB-P01
+                  - text: Tanambao Haut
+                - cell "Litchi AMB-P01 2026-2027" [ref=f3e189]
+                - cell "Moyen" [ref=f3e190]
+                - cell "10,00 kg" [ref=f3e191]
+                - cell [ref=f3e192]:
+                  - generic [ref=f3e193]:
+                    - spinbutton "Quantité à affecter pour la récolte du 09/10/2026" [ref=f3e194]
+                    - button "Max" [ref=f3e195] [cursor=pointer]
+              - row [ref=f3e196]:
+                - cell "12/10/2026" [ref=f3e197]
+                - cell [ref=f3e198]:
+                  - strong [ref=f3e199]: AMB-P03
+                  - text: Colline Est
+                - cell "Litchi AMB-P03 2026-2027" [ref=f3e200]
+                - cell "Moyen" [ref=f3e201]
+                - cell "380,00 kg" [ref=f3e202]
+                - cell [ref=f3e203]:
+                  - generic [ref=f3e204]:
+                    - spinbutton "Quantité à affecter pour la récolte du 12/10/2026" [ref=f3e205]
+                    - button "Max" [ref=f3e206] [cursor=pointer]
+              - row [ref=f3e207]:
+                - cell "13/10/2026" [ref=f3e208]
+                - cell [ref=f3e209]:
+                  - strong [ref=f3e210]: AMB-P02
+                  - text: Bas-fond Rano
+                - cell "Litchi AMB-P02 2026-2027" [ref=f3e211]
+                - cell "Moyen" [ref=f3e212]
+                - cell "340,00 kg" [ref=f3e213]
+                - cell [ref=f3e214]:
+                  - generic [ref=f3e215]:
+                    - spinbutton "Quantité à affecter pour la récolte du 13/10/2026" [ref=f3e216]
+                    - button "Max" [ref=f3e217] [cursor=pointer]
+              - row [ref=f3e218]:
+                - cell "14/10/2026" [ref=f3e219]
+                - cell [ref=f3e220]:
+                  - strong [ref=f3e221]: AMB-P01
+                  - text: Tanambao Haut
+                - cell "Litchi AMB-P01 2026-2027" [ref=f3e222]
+                - cell "Moyen" [ref=f3e223]
+                - cell "50,00 kg" [ref=f3e224]
+                - cell [ref=f3e225]:
+                  - generic [ref=f3e226]:
+                    - spinbutton "Quantité à affecter pour la récolte du 14/10/2026" [ref=f3e227]
+                    - button "Max" [ref=f3e228] [cursor=pointer]
+        - generic [ref=f3e229]:
+          - generic [ref=f3e230]:
+            - text: Total affecté
+            - strong [ref=f3e231]: 0,00 kg
+          - generic [ref=f3e232]:
+            - link "Annuler" [ref=f3e233] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/lots
+            - button "Créer le lot" [ref=f3e234] [cursor=pointer]

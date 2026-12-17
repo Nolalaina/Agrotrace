@@ -25,6 +25,7 @@ class TracabiliteTest extends TestCase
             ->assertOk()
             ->assertSee($parcelle->code)
             ->assertSee($parcelle->variete)
+            ->assertSee($r->campagne->libelle)
             ->assertDontSee('Montant');
     }
 
