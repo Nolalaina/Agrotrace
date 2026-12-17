@@ -17,8 +17,8 @@
 </div>
 
 <div class="wrapper">
-    <div class="card" style="background: #0f172a; border: 1px solid #334155">
-        <div class="card-head" style="background: #1e293b; color: #f1f5f9; padding: 16px">
+    <div class="card">
+        <div class="card-head">
             <div class="head-actions">
                 <form method="GET" action="{{ route('recoltes.index') }}" class="filters">
                     <div class="field">
@@ -39,9 +39,9 @@
                             @endforeach
                         </select>
                     </div>
-                    <div class="field" style="flex: 0 1 auto;">
+                    <div class="field filter-check-field">
                         <span class="label">&nbsp;</span>
-                        <label class="check" style="min-height:44px; color: #f1f5f9;">
+                        <label class="check">
                             <input type="checkbox" name="non_affectees" value="1" @checked(request()->boolean('non_affectees'))
                             >
                             <span>Non affectées uniquement</span>
@@ -56,10 +56,10 @@
                 </form>
             </div>
         </div>
-        <div class="card-body table-wrap" style="border-color: #334155">
+        <div class="card-body table-wrap">
             <table class="table">
                 <thead>
-                    <tr style="border-color: #334155">
+                    <tr>
                         <th>Date</th>
                         <th>Campagne</th>
                         <th>Parcelle</th>
@@ -71,7 +71,7 @@
                 </thead>
                 <tbody>
                 @forelse ($recoltes as $r)
-                    <tr style="border-color: #334155">
+                    <tr>
                         <td class="nowrap">{{ $r->date_recolte->format('d/m/Y') }}</td>
                         <td>{{ $r->campagne?->libelle }}</td>
                         <td>{{ $r->campagne?->parcelle?->code }}</td>

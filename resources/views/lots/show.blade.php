@@ -12,7 +12,7 @@
     <div>
         <h1>{{ $lot->code }}</h1>
         <p class="lead">
-            <span class="badge {{ $lot->statut === 'ouvert' ? 'success' : ($lot->statut === 'clôture' ? 'warning' : 'info') }}">{{ ['ouvert' => 'Ouvert', 'clôture' => 'Clôturé', 'vendu' => 'Vendu'][$lot->statut] ?? $lot->statut }}</span>
+            <span class="badge {{ $lot->statut === 'ouvert' ? 'success' : ($lot->statut === 'cloture' ? 'warning' : 'info') }}">{{ ['ouvert' => 'Ouvert', 'cloture' => 'Clôturé', 'vendu' => 'Vendu'][$lot->statut] ?? $lot->statut }}</span>
             &nbsp;{{ $lot->poids_total_kg }} kg @if ($lot->qualite) — qualité {{ $lot->qualite }} @endif
         </p>
     </div>
@@ -87,11 +87,7 @@
     <div class="panel-head"><h3>Prédictions IA</h3></div>
     <div class="panel-body">
         <div class="flex gap-2 wrap">
-            <a href="{{ route('lots.predict.quantity', $lot) }}" class="btn btn-secondary" target="_blank" rel="noopener">Quantité</a>
-            <a href="{{ route('lots.predict.revenue', $lot) }}" class="btn btn-secondary" target="_blank" rel="noopener">Revenus</a>
-            <a href="{{ route('lots.predict.stock_risk', $lot) }}" class="btn btn-secondary" target="_blank" rel="noopener">Risque stock</a>
-            <a href="{{ route('lots.predict.quality', $lot) }}" class="btn btn-secondary" target="_blank" rel="noopener">Qualité</a>
-            <a href="{{ route('lots.predict.decision', $lot) }}" class="btn btn-secondary" target="_blank" rel="noopener">Décision</a>
+            <a href="{{ route('lots.predictions', $lot) }}" class="btn btn-primary"><x-icon name="trending-up" /> Voir les prédictions IA</a>
         </div>
     </div>
 </section>

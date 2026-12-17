@@ -12,8 +12,8 @@
 </div>
 
 <div class="wrapper">
-    <div class="card" style="background: #0f172a; border: 1px solid #334155">
-        <div class="card-head" style="background: #1e293b; color: #f1f5f9; padding: 16px">
+    <div class="card">
+        <div class="card-head">
             <div class="head-actions">
                 <form method="GET" action="{{ route('activites.index') }}" class="filters">
                     <div class="field">
@@ -77,10 +77,10 @@
                 </form>
             </div>
         </div>
-        <div class="card-body table-wrap" style="border-color: #334155">
+        <div class="card-body table-wrap">
             <table class="table">
                 <thead>
-                    <tr style="border-color: #334155">
+                    <tr>
                         <th>Date</th>
                         <th>Type</th>
                         <th>Campagne</th>
@@ -91,7 +91,7 @@
                 </thead>
                 <tbody>
                 @forelse ($activites as $a)
-                    <tr style="border-color: #334155">
+                    <tr>
                         <td class="nowrap">{{ $a->date->format('d/m/Y') }}</td>
                         <td><span class="badge info">{{ ucfirst($a->type) }}</span></td>
                         <td>{{ $a->campagne?->libelle }}</td>
@@ -100,7 +100,7 @@
                         @can('voir-finances')<td class="text-end nowrap">{{ number_format((float) $a->cout, 2, ',', ' ') }}</td>@endcan
                     </tr>
                 @empty
-                    <tr class="empty-row"><td colspan="6">Aucune activité.</td></tr>
+                    <tr><td colspan="6">Aucune activité.</td></tr>
                 @endforelse
                 </tbody>
             </table>

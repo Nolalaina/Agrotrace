@@ -61,6 +61,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/lots/{lot}/prediction/stock-risk', [LotController::class, 'predictStockRisk'])->name('lots.predict.stock_risk');
     Route::get('/lots/{lot}/prediction/quality', [LotController::class, 'predictQuality'])->name('lots.predict.quality');
     Route::get('/lots/{lot}/prediction/decision', [LotController::class, 'predictDecision'])->name('lots.predict.decision');
+    Route::get('/lots/{lot}/predictions', [LotController::class, 'predictions'])->name('lots.predictions');
 
     // NFT certificate routes
     Route::post('/lots/{lot}/generate-nft', [NFTController::class, 'generate'])->name('lots.generate.nft');

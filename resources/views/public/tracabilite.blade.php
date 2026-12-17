@@ -55,7 +55,13 @@
         </div>
         @foreach ($t['origine'] as $o)
             <div class="origin">
-                <strong>Parcelle {{ $o['parcelle']['code'] ?? '—' }}</strong> — {{ $o['parcelle']['nom'] ?? '' }}
+                <div class="trace-chain" aria-label="Chaîne de traçabilité">
+                    <span>Parcelle {{ $o['parcelle']['code'] ?? '—' }}</span>
+                    <span>{{ $o['campagne'] ?? 'Campagne inconnue' }}</span>
+                    <span>Récolte du {{ \Illuminate\Support\Carbon::parse($o['date_recolte'])->format('d/m/Y') }}</span>
+                    <strong>Lot {{ $t['code'] }}</strong>
+                </div>
+                <strong>{{ $o['parcelle']['nom'] ?? 'Parcelle inconnue' }}</strong>
                 <dl>
                     <dt>Variété</dt><dd>{{ $o['parcelle']['variete'] ?? '—' }}</dd>
                     <dt>Lieu</dt><dd>{{ $o['parcelle']['localisation'] ?? '—' }}</dd>

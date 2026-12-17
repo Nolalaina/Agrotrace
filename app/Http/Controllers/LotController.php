@@ -10,11 +10,8 @@ use App\Models\Recolte;
 use App\Services\FinanceService;
 use App\Services\LotService;
 use App\Services\PredictionService;
-use App\Services\TokenService;
-use App\Services\NFTService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Facades\Auth;
 
 class LotController extends Controller
 {
@@ -100,10 +97,24 @@ class LotController extends Controller
         return Storage::disk('local')->download($chemin, $lot->code.'.html');
     }
 
+    public function predictions(Lot $lot, PredictionService $service)
+    {
+        $this->authorize('view', $lot);
+
+        return view('lots.prediction-results', [
+            'lot' => $lot,
+            'quantityPred' => $service->predictHarvestQuantity($lot->id),
+            'revenuePred' => $service->predictPotentialRevenue($lot->id),
+            'stockRisk' => $service->predictStockRisk($lot->id),
+            'qualityPred' => $service->predictLotQuality($lot->id),
+            'decisionPred' => $service->predictManagementDecision($lot->id),
+        ]);
+    }
+
     public function predictQuantity(Lot $lot)
     {
         $this->authorize('view', $lot);
-        $service = new PredictionService();
+        $service = new PredictionService;
         $prediction = $service->predictHarvestQuantity($lot->id);
 
         return response()->json([
@@ -116,7 +127,7 @@ class LotController extends Controller
     public function predictRevenue(Lot $lot)
     {
         $this->authorize('view', $lot);
-        $service = new PredictionService();
+        $service = new PredictionService;
         $prediction = $service->predictPotentialRevenue($lot->id);
 
         return response()->json([
@@ -129,7 +140,7 @@ class LotController extends Controller
     public function predictStockRisk(Lot $lot)
     {
         $this->authorize('view', $lot);
-        $service = new PredictionService();
+        $service = new PredictionService;
         $prediction = $service->predictStockRisk($lot->id);
 
         return response()->json([
@@ -142,7 +153,7 @@ class LotController extends Controller
     public function predictQuality(Lot $lot)
     {
         $this->authorize('view', $lot);
-        $service = new PredictionService();
+        $service = new PredictionService;
         $prediction = $service->predictLotQuality($lot->id);
 
         return response()->json([
@@ -155,7 +166,7 @@ class LotController extends Controller
     public function predictDecision(Lot $lot)
     {
         $this->authorize('view', $lot);
-        $service = new PredictionService();
+        $service = new PredictionService;
         $prediction = $service->predictManagementDecision($lot->id);
 
         return response()->json([

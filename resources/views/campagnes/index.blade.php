@@ -14,8 +14,8 @@
 </div>
 
 <div class="wrapper">
-    <div class="card" style="background: #0f172a; border: 1px solid #334155">
-        <div class="card-head" style="background: #1e293b; color: #f1f5f9; padding: 16px">
+    <div class="card">
+        <div class="card-head">
             <div class="head-actions">
                 <form method="GET" action="{{ route('campagnes.index') }}" class="filters">
                     <div class="field grow">
@@ -49,10 +49,10 @@
                 </form>
             </div>
         </div>
-        <div class="card-body table-wrap" style="border-color: #334155">
+        <div class="card-body table-wrap">
             <table class="table">
                 <thead>
-                    <tr style="border-color: #334155">
+                    <tr>
                         <th>Libellé</th>
                         <th>Parcelle</th>
                         <th>Début</th>
@@ -63,7 +63,7 @@
                 </thead>
                 <tbody>
                 @forelse ($campagnes as $c)
-                    <tr style="border-color: #334155">
+                    <tr>
                         <td><a href="{{ route('campagnes.edit', $c) }}"><strong>{{ $c->libelle }}</strong></a></td>
                         <td>{{ $c->parcelle?->code }}</td>
                         <td class="nowrap">{{ $c->date_debut->format('d/m/Y') }}</td>

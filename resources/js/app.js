@@ -148,9 +148,13 @@ document.addEventListener('DOMContentLoaded', () => {
                     count++;
                 }
             });
+            const formattedTotal = total.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
             if (totalPoidsEl) {
-                totalPoidsEl.textContent = total.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                totalPoidsEl.textContent = formattedTotal;
             }
+            document.querySelectorAll('#lot-total-poids-footer').forEach((element) => {
+                element.textContent = formattedTotal;
+            });
             if (countEl) {
                 countEl.textContent = count.toString();
             }

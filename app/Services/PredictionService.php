@@ -2,24 +2,24 @@
 
 namespace App\Services;
 
-use App\Models\Lot;
-use App\Models\Recolte;
+use App\Models\Campagne;
 use App\Models\Exploitation;
+use App\Models\Intrant;
+use App\Models\Lot;
 use App\Models\TransactionFinanciere;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Cache;
 use Carbon\Carbon;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
 
 class PredictionService
 {
     const CACHE_KEY_PREFIX = 'agrotrace.prediction.';
+
     const CACHE_TTL = 3600; // 1 heure
 
     /**
      * Prédire la quantité de récolte pour un lot donné.
-     *
-     * @param  int  $lotId
-     * @return array
      */
     public function predictHarvestQuantity(int $lotId): array
     {
@@ -27,7 +27,7 @@ class PredictionService
             ->whereKey($lotId)
             ->firstOrFail();
 
-        $cacheKey = self::CACHE_KEY_PREFIX . $lotId;
+        $cacheKey = self::CACHE_KEY_PREFIX.$lot->exploitation_id.'.'.$lotId;
 
         return Cache::remember($cacheKey, self::CACHE_TTL, function () use ($lot) {
             return $this->calculatePrediction($lot);
@@ -36,9 +36,6 @@ class PredictionService
 
     /**
      * Prédire le revenu potentiel d'un lot vendu.
-     *
-     * @param  int  $lotId
-     * @return array
      */
     public function predictPotentialRevenue(int $lotId): array
     {
@@ -46,10 +43,10 @@ class PredictionService
             ->whereKey($lotId)
             ->firstOrFail();
 
-        $cacheKey = self::CACHE_KEY_PREFIX . 'revenue_' . $lotId;
+        $cacheKey = self::CACHE_KEY_PREFIX.$lot->exploitation_id.'.revenue_'.$lotId;
 
         return Cache::remember($cacheKey, self::CACHE_TTL, function () use ($lot) {
-            $basePricePerKg = 2.50; // Prix moyen marché (à configurer)
+            $basePricePerKg = 9000;
             $quantityPrediction = $this->calculatePrediction($lot)['predicted_quantity'];
 
             $seasonalFactor = $this->getSeasonalFactor($lot);
@@ -63,18 +60,16 @@ class PredictionService
                 'base_price_per_kg' => $basePricePerKg,
                 'seasonal_factor' => $seasonalFactor,
                 'quality_factor' => $qualityFactor,
-                'adjusted_price_per_kg' => number_format($adjustedPrice, 2),
-                'predicted_revenue' => number_format($predictedRevenue, 2),
-                'currency' => 'EUR',
+                'adjusted_price_per_kg' => number_format($adjustedPrice, 2, ',', ' '),
+                'predicted_revenue' => number_format($predictedRevenue, 2, ',', ' '),
+                'predicted_revenue_mga' => round($predictedRevenue, 2),
+                'currency' => 'MGA',
             ];
         });
     }
 
     /**
      * Prédire si un lot risque d'être en stock insuffisant.
-     *
-     * @param  int  $lotId
-     * @return array
      */
     public function predictStockRisk(int $lotId): array
     {
@@ -82,16 +77,8 @@ class PredictionService
             ->whereKey($lotId)
             ->firstOrFail();
 
-        $mouvements = $lot->mouvementsStock()
-            ->where('type', 'sortie')
-            ->latest()
-            ->take(10)
-            ->get();
-
         $currentStock = $lot->poids_total_kg;
-        $averageDailyOutgoings = $mouvements->isNotEmpty()
-            ? $mouvements->sum('quantite') / $mouvements->count()
-            : 0;
+        $averageDailyOutgoings = 0;
 
         $daysRemaining = $averageDailyOutgoings > 0
             ? ($currentStock / $averageDailyOutgoings)
@@ -126,9 +113,6 @@ class PredictionService
 
     /**
      * Prédire le meilleur moment pour vendre un lot.
-     *
-     * @param  int  $lotId
-     * @return array
      */
     public function predictOptimalSaleTime(int $lotId): array
     {
@@ -137,7 +121,7 @@ class PredictionService
             ->firstOrFail();
 
         // Vérifier si le lot est déjà vendu
-        if ($lot->ventes()->exists()) {
+        if ($lot->vente()->exists()) {
             return [
                 'status' => 'déjà_vendu',
                 'message' => 'Ce lot a déjà été vendu.',
@@ -164,9 +148,6 @@ class PredictionService
 
     /**
      * Prédire la qualité finale d'un lot en cours.
-     *
-     * @param  int  $lotId
-     * @return array
      */
     public function predictLotQuality(int $lotId): array
     {
@@ -178,7 +159,7 @@ class PredictionService
         $qualityFactors = [];
 
         // 1. Type de variété
-        $varietyQuality = $this->getVarietyQualityFactor($lot->exploitation->parcelles->first()?->variété ?? '');
+        $varietyQuality = $this->getVarietyQualityFactor($lot->recoltes->first()?->campagne?->parcelle?->variete);
         $qualityFactors['variety'] = $varietyQuality;
 
         // 2. Mois de récolte (saisonnalité)
@@ -195,25 +176,33 @@ class PredictionService
         $qualityFactors['season'] = $monthQuality;
 
         // 3. Stocks d'intrants disponibles
-        $inputStock = $lot->exploitation->intrants()
+        $inputStock = Intrant::where('exploitation_id', $lot->exploitation_id)
             ->where('quantite_disponible', '>', 0)
             ->count();
         $qualityFactors['input_stock'] = $inputStock > 0 ? 'disponible' : 'juste';
 
         // 4. Nombre de campagnes précédentes
-        $campaignCount = $lot->exploitation->campagnes()->count();
+        $campaignCount = Campagne::where('exploitation_id', $lot->exploitation_id)->count();
         $qualityFactors['campaign_experience'] = $campaignCount > 3 ? 'experte' : ($campaignCount > 0 ? 'intermédiaire' : 'débutant');
 
         // Calcul de la qualité prédite
         $qualityScore = 0;
         foreach ($qualityFactors as $factor) {
-            if ($factor === 'excellente') $qualityScore += 25;
-            elseif ($factor === 'bonne') $qualityScore += 20;
-            elseif ($factor === 'disponible') $qualityScore += 15;
-            elseif ($factor === 'experte') $qualityScore += 15;
-            elseif ($factor === 'intermédiaire') $qualityScore += 10;
-            elseif ($factor === 'moyenne') $qualityScore += 10;
-            else $qualityScore += 5;
+            if ($factor === 'excellente') {
+                $qualityScore += 25;
+            } elseif ($factor === 'bonne') {
+                $qualityScore += 20;
+            } elseif ($factor === 'disponible') {
+                $qualityScore += 15;
+            } elseif ($factor === 'experte') {
+                $qualityScore += 15;
+            } elseif ($factor === 'intermédiaire') {
+                $qualityScore += 10;
+            } elseif ($factor === 'moyenne') {
+                $qualityScore += 10;
+            } else {
+                $qualityScore += 5;
+            }
         }
 
         $predictedQuality = 'Inconnue';
@@ -254,9 +243,6 @@ class PredictionService
 
     /**
      * Prédiction multi-critères pour décision de gestion.
-     *
-     * @param  int  $lotId
-     * @return array
      */
     public function predictManagementDecision(int $lotId): array
     {
@@ -276,8 +262,8 @@ class PredictionService
         if ($stockRisk['risk_level'] === 'critique' && $qualityPred['predicted_quality'] === 'Premium') {
             $decision = 'vendre_urgence_prémium';
             $decisionDetails = 'Vendre immédiatement - qualité premium limitée';
-        } elseif ($qualityPred['predicted_quality'] === 'Premium' && 
-            $revenuePred['predicted_revenue'] > 5000) {
+        } elseif ($qualityPred['predicted_quality'] === 'Premium' &&
+            $revenuePred['predicted_revenue_mga'] > 4500000) {
             $decision = 'garder_puis_vendre_premium';
             $decisionDetails = 'Attendre la période optimale pour prix premium';
         } elseif ($stockRisk['risk_level'] === 'élevée') {
@@ -293,21 +279,18 @@ class PredictionService
             'lot_code' => $lot->code,
             'decision_recommandee' => $decision,
             'quantite_prevue_kg' => number_format($quantityPred['predicted_quantity'], 0),
-            'revenue_prevus_eur' => $revenuePred['predicted_revenue'],
+            'revenue_prevus_mga' => $revenuePred['predicted_revenue'],
             'niveau_risque_stock' => $stockRisk['risk_level'],
             'qualite_prevue' => $qualityPred['predicted_quality'],
             'score_global' => $this->calculateScoreGlobal(
-                    $quantityPred, $qualityPred, $stockRisk
-                ),
+                $quantityPred, $qualityPred, $stockRisk
+            ),
             'action_details' => $decisionDetails,
         ];
     }
 
     /**
      * Calculer la prédiction de quantité pour un lot.
-     *
-     * @param  \App\Models\Lot  $lot
-     * @return array
      */
     private function calculatePrediction(Lot $lot): array
     {
@@ -344,7 +327,6 @@ class PredictionService
     /**
      * Calculer le niveau de confiance de la prédiction.
      *
-     * @param  \App\Models\Lot  $lot
      * @return string
      */
     private function calculateConfidence(Lot $lot): int
@@ -356,21 +338,26 @@ class PredictionService
             ->where('statut', 'vendu')
             ->count();
 
-        if ($historicalLots > 10) $confidence += 20;
-        if ($historicalLots > 25) $confidence += 15;
-        if ($historicalLots > 50) $confidence += 10;
+        if ($historicalLots > 10) {
+            $confidence += 20;
+        }
+        if ($historicalLots > 25) {
+            $confidence += 15;
+        }
+        if ($historicalLots > 50) {
+            $confidence += 10;
+        }
 
         // Le lot est clôturé augmente la confiance
-        if ($lot->statut === 'cloture') $confidence += 15;
+        if ($lot->statut === 'cloture') {
+            $confidence += 15;
+        }
 
         return min(100, max(0, $confidence));
     }
 
     /**
      * Obtenir le facteur saisonnier.
-     *
-     * @param  \App\Models\Lot  $lot
-     * @return float
      */
     private function getSeasonalFactor(Lot $lot): float
     {
@@ -386,29 +373,32 @@ class PredictionService
 
     /**
      * Obtenir le facteur de qualité variétal.
-     *
-     * @param  string|null  $variete
-     * @return string
      */
     private function getVarietyQualityFactor(?string $variete): string
     {
-        $varietesPremium = ['Tomate ancienne', 'Figaro', 'Cerise'];
-        $varietesStandard = ['Blé', 'Maïs', 'Tomate classique'];
+        $varietesPremium = ['Mauritius', 'Tai So', 'Wai Chee'];
+        $varietesStandard = ['Kwai Mai Pink', 'Salathiel'];
 
-        if (in_array($variete, $varietesPremium)) return 'excellente';
-        if (in_array($variete, $varietesStandard)) return 'standard';
+        if (in_array($variete, $varietesPremium)) {
+            return 'excellente';
+        }
+        if (in_array($variete, $varietesStandard)) {
+            return 'standard';
+        }
+
         return 'moyenne';
     }
 
     /**
      * Analyser le pattern de ventes historiques.
      *
-     * @param  \Illuminate\Support\Collection  $sales
-     * @return string
+     * @param  Collection  $sales
      */
     private function analyzeSalesPattern($sales): string
     {
-        if ($sales->isEmpty()) return 'aucune_donnée';
+        if ($sales->isEmpty()) {
+            return 'aucune_donnée';
+        }
 
         $months = $sales->pluck('date_transaction')->map(function ($d) {
             return Carbon::parse($d)->month;
@@ -433,9 +423,6 @@ class PredictionService
 
     /**
      * Obtenir la recommandation de stock.
-     *
-     * @param  string  $riskLevel
-     * @return string
      */
     private function getStockRecommendation(string $riskLevel): string
     {
@@ -449,9 +436,6 @@ class PredictionService
 
     /**
      * Obtenir la recommandation de vente.
-     *
-     * @param  string  $optimalPeriod
-     * @return string
      */
     private function getSaleRecommendation(string $optimalPeriod): string
     {
@@ -465,9 +449,6 @@ class PredictionService
 
     /**
      * Obtenir les détails de la décision.
-     *
-     * @param  string  $decision
-     * @return string
      */
     private function getDecisionDetails(string $decision): string
     {
@@ -480,5 +461,24 @@ class PredictionService
         };
 
         return $details;
+    }
+
+    /**
+     * Calculer le score global pour la décision.
+     */
+    private function calculateScoreGlobal(array $quantityPred, array $qualityPred, array $stockRisk): int
+    {
+        $qualityScore = (int) ($qualityPred['quality_score'] ?? 0);
+        $confidenceScore = (int) ($quantityPred['confidence'] ?? 50);
+
+        $stockScore = match ($stockRisk['risk_level']) {
+            'faible' => 100,
+            'modérée' => 70,
+            'élevée' => 40,
+            'critique' => 10,
+            default => 50,
+        };
+
+        return (int) round(($qualityScore * 0.45) + ($confidenceScore * 0.35) + ($stockScore * 0.20));
     }
 }
