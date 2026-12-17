@@ -117,7 +117,11 @@
 
 * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html {
+    scroll-behavior: smooth;
+    max-width: 100%;
+    overflow-x: clip;
+}
 
 body {
     margin: 0;
@@ -894,6 +898,9 @@ dialog.confirm::backdrop { background: rgba(18, 26, 21, 0.6); }
     .lot-quantity-control {
         grid-template-columns: minmax(70px, 1fr) auto;
     }
+
+    .lot-composer .panel-head { flex-wrap: wrap; }
+    .lot-composer-summary { width: 100%; justify-content: space-between; }
 }
 
 @media (max-width: 560px) {

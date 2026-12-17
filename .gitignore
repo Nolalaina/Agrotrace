@@ -30,3 +30,5 @@ Thumbs.db
 /django_api/**/__pycache__/
 /django_api/.venv/
 /django_api/.pytest_cache/
+/.playwright-cli/
+/interface-*.png
