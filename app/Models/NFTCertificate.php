@@ -11,6 +11,8 @@ class NFTCertificate extends Model
 {
     use BelongsToExploitation, HasFactory;
 
+    protected $table = 'nft_certificates';
+
     protected $fillable = [
         'token_id',
         'token_uri',

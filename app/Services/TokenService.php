@@ -3,7 +3,7 @@
 namespace App\Services;
 
 use App\Models\Lot;
-use app\Models\TokenTransaction;
+use App\Models\TokenTransaction;
 use App\Models\NFTCertificate;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
@@ -39,6 +39,7 @@ class TokenService
                 'certifiable_id' => $lot->id,
                 'token_id' => 'AGRO-'.strtoupper(uniqid()),
                 'token_uri' => 'ipfs://certificates/'.uniqid(),
+                'metadata' => [],
                 'certification_type' => 'biologique',
                 'harvest_date' => $lot->created_at->format('Y-m-d'),
                 'exploitation_name' => $lot->exploitation->nom,

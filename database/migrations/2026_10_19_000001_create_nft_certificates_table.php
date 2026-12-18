@@ -8,6 +8,10 @@ return new class extends Migration
 {
     public function up(): void
     {
+        if (Schema::hasTable('nft_certificates')) {
+            return;
+        }
+
         Schema::create('nft_certificates', function (Blueprint $table) {
             $table->id();
             $table->morphs('certifiable');

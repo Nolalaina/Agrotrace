@@ -7,6 +7,9 @@ use App\Models\NFTCertificate;
 use App\Models\TokenTransaction;
 use App\Models\Exploitation;
 use App\Models\Recolte;
+use App\Models\Intrant;
+use App\Models\MouvementStock;
+use App\Models\User;
 use Illuminate\Support\Facades\DB;
 
 class NFTService
@@ -19,6 +22,7 @@ class NFTService
                 'certifiable_id' => $lot->id,
                 'token_id' => 'AGRO-'.strtoupper(uniqid()),
                 'token_uri' => 'ipfs://certificates/'.uniqid().'/metadata.json',
+                'metadata' => [],
                 'certification_type' => $this->determineCertification($lot),
                 'harvest_date' => $lot->created_at->format('Y-m-d'),
                 'exploitation_name' => $lot->exploitation->nom,
@@ -26,11 +30,15 @@ class NFTService
                 'total_quantity' => $lot->poids_total_kg,
             ]);
 
-            TokenTransaction::mint(
-                $lot->user,
-                10,
-                'Certificat NFT généré pour le lot '.$lot->code
-            );
+            $earner = $lot->user ?? $lot->exploitation->users()->first();
+
+            if ($earner) {
+                TokenTransaction::mint(
+                    $earner,
+                    10,
+                    'Certificat NFT généré pour le lot '.$lot->code
+                );
+            }
 
             return $certificate;
         });
@@ -60,7 +68,9 @@ class NFTService
             return 'biologique';
         }
 
-        if ($lot->exploitation->mouvementsStock()->where('type', 'engrais')->count() > 0) {
+        if (MouvementStock::where('exploitation_id', $lot->exploitation_id)
+            ->whereHas('intrant', fn ($q) => $q->where('categorie', 'engrais'))
+            ->exists()) {
             return 'conventionnel';
         }
 

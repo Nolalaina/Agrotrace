@@ -8,13 +8,16 @@ return new class extends Migration
 {
     public function up(): void
     {
+        if (Schema::hasTable('token_transactions')) {
+            return;
+        }
+
         Schema::create('token_transactions', function (Blueprint $table) {
-$table->id();
+            $table->id();
             $table->morphs('earner');
-            $table->string('type'); // mint, transfer, redeem, earn
+            $table->string('type');
             $table->decimal('amount', 15, 2);
-            $table->string('description');
-            $table->morphs('related_lot');
+            $table->text('description')->nullable();
             $table->timestamps();
         });
     }

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Services\NFTService;
 use App\Models\NFTCertificate;
+use App\Models\Lot;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
